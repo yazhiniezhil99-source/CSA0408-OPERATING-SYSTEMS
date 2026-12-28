@@ -1,0 +1,114 @@
+== Task05
+buf 8: lines 5, bytes 69, read() calls 10
+strace -c read row:
+  4.76    0.000010           0        12           read
+buf 64: lines 5, bytes 69, read() calls 3
+strace -c read row:
+  0.00    0.000000           0         5           read
+buf 4096: lines 5, bytes 69, read() calls 2
+strace -c read row:
+  0.00    0.000000           0         4           read
+openat(AT_FDCWD, "/etc/ld.so.preload", O_RDONLY|O_CLOEXEC) = 3
+openat(AT_FDCWD, "/usr/local/lib/stops-python-without-memory.so", O_RDONLY|O_CLOEXEC) = 3
+read(3, "\177ELF\2\1\1\0\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0\0\0\0\0\0\0\0\0"..., 832) = 832
+openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3
+openat(AT_FDCWD, "/lib/x86_64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC) = 3
+read(3, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0\220\243\2\0\0\0\0\0"..., 832) = 832
+openat(AT_FDCWD, "events.log", O_WRONLY|O_CREAT|O_TRUNC, 0644) = 3
+write(3, "train 12 arrived\nplatform 2 clea"..., 69) = 69
+openat(AT_FDCWD, "events.log", O_RDONLY) = 3
+read(3, "train 12 arrived\nplatform 2 clea"..., 64) = 64
+read(3, "ault\n", 64)                   = 5
+read(3, "", 64)                         = 0
+write(1, "lines 5, bytes 69, read() calls "..., 34lines 5, bytes 69, read() calls 3
+) = 34
++++ exited with 0 +++
+lines 5, bytes 69, read() calls 3
+% time     seconds  usecs/call     calls    errors syscall
+------ ----------- ----------- --------- --------- ----------------
+  0.00    0.000000           0         5           read
+  0.00    0.000000           0         2           write
+  0.00    0.000000           0         6           close
+  0.00    0.000000           0         5           fstat
+  0.00    0.000000           0        13           mmap
+  0.00    0.000000           0         4           mprotect
+  0.00    0.000000           0         2           munmap
+  0.00    0.000000           0         3           brk
+  0.00    0.000000           0         2           pread64
+  0.00    0.000000           0         1           access
+  0.00    0.000000           0         1           execve
+  0.00    0.000000           0         1           unlink
+  0.00    0.000000           0         1           arch_prctl
+  0.00    0.000000           0         1           set_tid_address
+  0.00    0.000000           0         6           openat
+  0.00    0.000000           0         1           set_robust_list
+  0.00    0.000000           0         1           prlimit64
+  0.00    0.000000           0         1           getrandom
+  0.00    0.000000           0         1           rseq
+------ ----------- ----------- --------- --------- ----------------
+100.00    0.000000           0        57           total
+== Task06
+job A: exited with status 0
+job B: exited with status 7
+job C: killed by signal 9
+  PID  PPID STAT CMD
+  831   772 S    ./zombie
+  833   831 Z    [true] <defunct>
+  834   831 Z    [sh] <defunct>
+  835   831 Z    [zombie] <defunct>
+fork+wait (no exec): 0.046 s
+fork+exec+wait:      0.632 s
+posix_spawn+wait:    0.562 s
+thread create+join:  0.008 s
+fork+wait (no exec): 0.044 s
+fork+exec+wait:      0.641 s
+posix_spawn+wait:    0.599 s
+thread create+join:  0.009 s
+fork+wait (no exec): 0.045 s
+fork+exec+wait:      0.635 s
+posix_spawn+wait:    0.593 s
+thread create+join:  0.008 s
+== Task08
+polls 1956, worst gap 7.551 ms, CPU 0.016 s in 10 s
+== Task09
+case A: cache 90.0%, memory 99.00% -> 110.800 ns
+case B: cache 98.0%, memory 99.90% -> 4.978 ns
+case C: cache 99.0%, memory 99.99% -> 2.090 ns
+
+sensitivity from case A
+cache term 0.900, memory term 9.900, SSD term 100.000 ns
+cache +1 point (91%):      99.820 ns
+memory +0.1 point (99.1%): 100.810 ns
+== Task10
+function: 0.002 s real, 0.002 s user, 0.000 s sys
+function: 0.002 s real, 0.002 s user, 0.000 s sys
+function: 0.002 s real, 0.002 s user, 0.000 s sys
+getpid: 0.088 s real, 0.032 s user, 0.056 s sys
+getpid: 0.089 s real, 0.039 s user, 0.050 s sys
+getpid: 0.089 s real, 0.041 s user, 0.049 s sys
+vdso: 0.030 s real, 0.030 s user, 0.000 s sys
+vdso: 0.030 s real, 0.029 s user, 0.000 s sys
+vdso: 0.029 s real, 0.029 s user, 0.000 s sys
+raw: 0.143 s real, 0.039 s user, 0.102 s sys
+raw: 0.143 s real, 0.020 s user, 0.123 s sys
+raw: 0.143 s real, 0.025 s user, 0.118 s sys
+strace -c calls getpid
+100.00    0.649913           0   1000000           getpid
+100.00    0.649913           0   1000043           total
+strace -c calls vdso
+100.00    0.000000           0        43           total
+strace -c calls raw
+100.00    0.717651           0   1000000           clock_gettime
+100.00    0.717651           0   1000043           total
+4 KiB, 8: reads=515, 0.001 s real, 0.001 s user, 0.000 s sys
+4 KiB, 64: reads=67, 0.001 s real, 0.001 s user, 0.000 s sys
+4 KiB, 4096: reads=4, 0.001 s real, 0.001 s user, 0.000 s sys
+4 KiB, fgets: reads=4, 0.001 s real, 0.001 s user, 0.000 s sys
+1024 KiB, 8: reads=131075, 0.026 s real, 0.004 s user, 0.022 s sys
+1024 KiB, 64: reads=16387, 0.005 s real, 0.002 s user, 0.002 s sys
+1024 KiB, 4096: reads=259, 0.001 s real, 0.001 s user, 0.000 s sys
+1024 KiB, fgets: reads=259, 0.002 s real, 0.002 s user, 0.000 s sys
+10240 KiB, 8: reads=1310723, 0.241 s real, 0.028 s user, 0.212 s sys
+10240 KiB, 64: reads=163843, 0.036 s real, 0.012 s user, 0.024 s sys
+10240 KiB, 4096: reads=2563, 0.006 s real, 0.006 s user, 0.000 s sys
+10240 KiB, fgets: reads=2563, 0.015 s real, 0.011 s user, 0.004 s sys
